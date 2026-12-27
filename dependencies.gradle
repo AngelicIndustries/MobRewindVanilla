@@ -1,0 +1,33 @@
+dependencies {
+    // An unpublished Behavioral: point -PbehavioralJar, or the same key in local.properties, at its dev jar.
+    def localProperties = new Properties()
+    if (file("local.properties").exists()) {
+        file("local.properties").withInputStream { localProperties.load(it) }
+    }
+    def behavioralJar = project.findProperty("behavioralJar") ?: localProperties.getProperty("behavioralJar")
+
+    // Pure runtime
+    runtimeOnlyNonPublishable("industries.angelic.wawelauth:WawelAuth:1.0.6:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Hodgepodge:2.8.15:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
+    implementation("com.github.GTNewHorizons:ModularUI2:2.4.4-1.7.10:dev")
+    runtimeOnlyNonPublishable("curse.maven:archaicfix-677782:6785842")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.56:dev")
+    compileOnly("com.github.GTNewHorizons:Angelica:2.2.56:dev") { transitive = false }
+
+    // Compile + runtime
+    implementation(behavioralJar ? files(behavioralJar) : "industries.angelic.behavioral:Behavioral:${project.property('behavioral.version')}:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.12:dev")
+    runtimeOnlyNonPublishable("industries.angelic.angellib:AngelLib:1.0.4:dev")
+
+    runtimeOnlyNonPublishable("industries.angelic.depensurer:DepEnsurer:${project.property('depensurer.version')}:dev")
+    shadowImplementation("com.github.makamys:MCLib:0.4") { exclude group: "codechicken" }
+    if (project.hasProperty("efrJar")) runtimeOnlyNonPublishable(files(project.property("efrJar")))
+
+    // Optional surface navigation. The crab keeps its usual movement without Nimble Spiders.
+    def nimbleScope = project.hasProperty("withNimble") ? "devOnlyNonPublishable" : "compileOnly"
+    "$nimbleScope"("industries.angelic.nimblespiders:NimbleSpiders:841623a-snapshot:dev") { transitive = false }
+
+    // Test
+    testImplementation("junit:junit:4.13.2")
+}

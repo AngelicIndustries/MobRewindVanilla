@@ -1,0 +1,26 @@
+{
+  "croak": {
+    "category": "neutral",
+    "sounds": [
+      "croak0",
+      "croak1",
+      "croak2"
+    ]
+  },
+  "chirp": {
+    "category": "neutral",
+    "sounds": [
+      "chirp0",
+      "chirp1",
+      "chirp2"
+    ]
+  },
+  "hum": {
+    "category": "neutral",
+    "sounds": [
+      "hum0",
+      "hum1",
+      "hum2"
+    ]
+  }
+}

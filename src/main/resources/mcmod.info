@@ -1,0 +1,9 @@
+[{
+ "modid": "${modId}",
+ "name": "${modName}",
+ "version": "${modVersion}",
+ "mcversion": "${minecraftVersion}",
+ "logoFile": "assets/${modId}/logo.png",
+ "description": "Wetland wildlife, wandering companions and new monsters for 1.7.10.",
+ "authorList": ["Angelic Industries"]
+}]

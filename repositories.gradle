@@ -1,0 +1,19 @@
+// Add any additional repositories for your dependencies here.
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = "MCLib JitPack"; url = uri("https://jitpack.io") } }
+        filter { includeModule("com.github.makamys", "MCLib") }
+    }
+    maven {
+        name = "Angelic Maven"
+        url "https://maven.angelic.industries/releases"
+    }
+    maven {
+        url = uri("https://maven.angelic.industries/github/")
+    }
+    maven {
+        name = "FalsePattern Releases"
+        url "https://mvn.falsepattern.com/releases"
+    }
+}

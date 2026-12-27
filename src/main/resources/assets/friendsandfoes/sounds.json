@@ -1,0 +1,56 @@
+{
+  "entity.crab.death": {
+    "category": "neutral",
+    "sounds": [
+      "entity/crab/death1",
+      "entity/crab/death2",
+      "entity/crab/death3"
+    ]
+  },
+  "entity.crab.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "entity/crab/hurt1",
+      "entity/crab/hurt2",
+      "entity/crab/hurt3"
+    ]
+  },
+  "entity.crab.step": {
+    "category": "neutral",
+    "sounds": [
+      "entity/crab/step1",
+      "entity/crab/step2",
+      "entity/crab/step3",
+      "entity/crab/step4",
+      "entity/crab/step5"
+    ]
+  },
+  "entity.moobloom.convert": {
+    "category": "neutral",
+    "sounds": [
+      "entity/moobloom/convert1",
+      "entity/moobloom/convert2"
+    ]
+  },
+  "entity.moobloom.shear": {
+    "category": "neutral",
+    "sounds": [
+      "entity/moobloom/shear"
+    ]
+  },
+  "entity.copper_golem.repair": {
+    "category": "neutral",
+    "sounds": [
+      "entity/copper_golem/repair"
+    ]
+  },
+  "entity.copper_golem.oxidation": {
+    "category": "neutral",
+    "sounds": [
+      "entity/copper_golem/oxidation1",
+      "entity/copper_golem/oxidation2",
+      "entity/copper_golem/oxidation3",
+      "entity/copper_golem/oxidation4"
+    ]
+  }
+}
