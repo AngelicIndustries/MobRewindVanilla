@@ -6,10 +6,10 @@ Every mob has a spawn egg. For a quick look, use `/summon mobrewindvanilla.frog`
 
 | Mob and ID | Where to look | What to try |
 | --- | --- | --- |
-| Glow Squid `glow_squid` | Water in total darkness at Y 30 or lower | A hit from a player or mob dims the squid for five seconds. It drops 1-3 glow ink sacs before Looting. |
+| Glow Squid `glow_squid` | Water in total darkness at least 33 blocks below sea level by default | A hit from a player or mob dims the squid for five seconds. It drops 1-3 glow ink sacs before Looting. |
 | Frog `frog` | Swamps | Lure and breed adults with slimeballs. Frogs walk on flat ground and line up for two seconds before jumping a gap or ledge. Give the pair a nearby water source with air above it. One parent lays frogspawn. |
 | Tadpole `tadpole` | Frogspawn hatches into 2-5 tadpoles after 3-10 minutes | Feed slimeballs to shorten the 20-minute growth period. A water bucket carries one and pauses growth. |
-| Axolotl `axolotl` | Water below Y 63 in lush biomes, rivers and swamps | Scoop it up with a water bucket. Breed with clownfish. It hunts squid and Drowned and plays dead to recover from an injury in water. Help finish its prey for Regeneration and relief from Mining Fatigue. |
+| Axolotl `axolotl` | Water below sea level in lush caves, lush biomes, rivers and swamps | Scoop it up with a water bucket. Breed with clownfish. It hunts squid and Drowned and plays dead to recover from an injury in water. Help finish its prey for Regeneration and relief from Mining Fatigue. |
 | Crab `crab` | Sand or mud in swamps and on beaches | Breed with kelp, or raw fish if the pack has no kelp. One parent buries 1-4 eggs in sand or mud. They crack twice before hatching. Crabs climb walls, wave and dance to records. Nimble Spiders lets crabs turn onto walls and follow paths along them. Without it they climb on contact like a ladder. |
 
 Use glow ink on a vanilla or Et Futurum Requiem wood sign to brighten the text, and a normal ink sac to remove the effect.
@@ -106,10 +106,10 @@ Both helpers require `mobGriefing` for collection. This rule also controls butto
 
 | Mob and ID | Habitat | Attack |
 | --- | --- | --- |
-| Drowned `drowned` | Dark ocean and river water | Seeks water during the day, swims and fights in melee. At night it swims toward the surface, seeks a beach and can attack villagers and wandering traders. Some carry a fishing rod. Daylight restricts pursuit to targets in the water. Ordinary zombies start converting after 30 seconds underwater and change 15 seconds later. |
+| Drowned `drowned` | Dark ocean water with at least five water blocks overhead, or dark river water | Seeks water during the day, swims and fights in melee. At night it swims toward the surface, seeks a beach and can attack villagers and wandering traders. Some carry a fishing rod. Daylight restricts pursuit to targets in the water. Ordinary zombies start converting after 30 seconds underwater and change 15 seconds later. |
 | Frostbite `frostbite` | Cold and snowy biomes | About one in four spawns holding an ice ball and can throw repeatedly. Hits apply Uralte Zauber Frost I for 4.5 seconds, falling back to Slowness II. Leather or being on fire prevents the effect. You can throw dropped ice balls. Submerging its head for 45 seconds turns it into a zombie. |
 | Parched `parched` | Sandy biomes | Fires EFR tipped arrows when available. Both tipped and regular arrows inflict 30 seconds of Weakness. Sunlight does not burn it. |
-| Vex `vex` | Eggs and summons by default | Dives through walls. Optional natural spawns occur below Y 38 in spooky and magical biomes. |
+| Vex `vex` | Eggs and summons by default | Dives through walls. Optional natural spawns occur at least 26 blocks below sea level in spooky and magical biomes. |
 
 ## Configuration
 
@@ -118,7 +118,12 @@ Under `spawning`, numeric values are relative weights. Set a weight to zero to d
 Set `wanderingTrader=false` to stop scheduled visits. To allow wild Vexes, set `wildVexes=true` and give `vex` a positive weight. If JAS handles all spawning, zero every weight and disable scheduled visits. Eggs, buckets, breeding and crafting still work.
 Tadpoles and Copper Golems have no natural spawn entry.
 
-Under `habitat`, set `glowSquidMaxY` and the biome ID lists `temperateFrogBiomes`, `warmFrogBiomes` and `coldFrogBiomes`.
+Under `habitat`, `overworldSeaLevel=0` uses the world's horizon, falling back to 63 when the horizon is zero or negative.
+If a generator reports the wrong horizon, enter the first Y above ocean water. Biomic reports 191 on tall terrain automatically.
+`glowSquidMaxY` is the ceiling at sea level 63. The default of 30 gives a ceiling of 158 at sea level 191.
+Biomic's vertical biomes determine frog colors, Moobloom flowers and whether a Drowned is in a river.
+
+Override frog colors with the biome ID lists `temperateFrogBiomes`, `warmFrogBiomes` and `coldFrogBiomes`.
 Keep the lists disjoint. When Biomic supplies its ochre froglight, frogs use it and the standalone block stays registered for existing saves.
 
 Packs can define [Moobloom varieties and habitats](Mooblooms.md) in `config/mobrewindvanilla/mooblooms.json`.

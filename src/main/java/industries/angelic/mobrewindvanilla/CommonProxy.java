@@ -313,6 +313,12 @@ public class CommonProxy {
         Set<BiomeGenBase> eligible = new LinkedHashSet<>();
         if (biomes.length == 0) Collections.addAll(eligible, BiomeGenBase.getBiomeGenArray());
         for (BiomeDictionary.Type t : biomes) Collections.addAll(eligible, BiomeDictionary.getBiomesForType(t));
+        // Origen's Lush Caves lack the Forge LUSH type.
+        if (type == EntityAxolotl.class) {
+            for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+                if (biome != null && "Lush Caves".equalsIgnoreCase(biome.biomeName)) eligible.add(biome);
+            }
+        }
         eligible.remove(null);
         eligible.remove(BiomeGenBase.hell);
         eligible.remove(BiomeGenBase.sky);

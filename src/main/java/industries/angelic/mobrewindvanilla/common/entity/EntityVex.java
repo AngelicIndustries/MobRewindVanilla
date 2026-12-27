@@ -67,7 +67,7 @@ public final class EntityVex extends EntityMob {
     protected void fall(float n) {}
 
     public boolean getCanSpawnHere() {
-        return posY < 38 && super.getCanSpawnHere();
+        return posY < Habitat.seaLevel(worldObj) - 25 && super.getCanSpawnHere();
     }
 
     public void moveEntityWithHeading(float s, float f) {

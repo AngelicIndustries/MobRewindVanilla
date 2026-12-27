@@ -5,6 +5,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraftforge.common.BiomeDictionary;
 
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.DolphinMotor;
@@ -109,16 +110,13 @@ public final class EntityDrowned extends Undead {
 
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
-        boolean river = net.minecraftforge.common.BiomeDictionary
-            .isBiomeOfType(worldObj.getBiomeGenForCoords(x, z), net.minecraftforge.common.BiomeDictionary.Type.RIVER);
-        int sea = (int) worldObj.provider.getHorizon();
-        return worldObj.getBlock(x, y - 1, z)
-            .getMaterial() == Material.water
-            && (river ? rand.nextInt(15) == 0 : y < (sea > 0 ? sea : 63) - 5 && rand.nextInt(40) == 0)
-            && worldObj.difficultySetting != net.minecraft.world.EnumDifficulty.PEACEFUL
-            && worldObj
-                .getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))
-                .getMaterial() == Material.water
+        if (worldObj.difficultySetting == net.minecraft.world.EnumDifficulty.PEACEFUL || worldObj.getBlock(x, y, z)
+            .getMaterial() != Material.water
+            || worldObj.getBlock(x, y - 1, z)
+                .getMaterial() != Material.water)
+            return false;
+        boolean river = BiomeDictionary.isBiomeOfType(Habitat.biome(this), BiomeDictionary.Type.RIVER);
+        return rand.nextInt(river ? 15 : 40) == 0 && (river || Habitat.waterAbove(this, 5) == 5)
             && isValidLightLevel()
             && worldObj.checkNoEntityCollision(boundingBox)
             && worldObj.getCollidingBoundingBoxes(this, boundingBox)

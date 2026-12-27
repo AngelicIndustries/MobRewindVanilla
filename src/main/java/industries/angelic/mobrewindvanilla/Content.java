@@ -38,7 +38,7 @@ public final class Content {
 
     public static final String PREFIX = MobRewindVanilla.MODID + ":";
     public static final Map<Integer, Integer> climates = new HashMap<>();
-    public static int squidCeiling;
+    public static int seaLevel, squidCeiling;
     public static Item ink, frame;
     public static CreatureBucket tadpole, axolotl;
     public static Item horn, iceBall;
@@ -48,8 +48,20 @@ public final class Content {
 
     public static void register(Configuration c) {
         industries.angelic.mobrewindvanilla.common.block.CopperStatue.register();
-        squidCeiling = c
-            .getInt("glowSquidMaxY", Config.Categories.HABITAT, 30, 0, 255, "Highest spawn block in dark water.");
+        seaLevel = c.getInt(
+            "overworldSeaLevel",
+            Config.Categories.HABITAT,
+            0,
+            0,
+            Integer.MAX_VALUE,
+            "First block above ocean water. Zero uses the world's horizon.");
+        squidCeiling = c.getInt(
+            "glowSquidMaxY",
+            Config.Categories.HABITAT,
+            30,
+            0,
+            Integer.MAX_VALUE,
+            "Highest dark water spawn block at sea level 63. Moves with sea level (30 means 33 blocks below).");
         String[] types = { "temperate", "warm", "cold" };
         for (int i = 0; i < types.length; i++) for (int id : c
             .get(Config.Categories.HABITAT, types[i] + "FrogBiomes", new int[0], "Biome ID overrides at maturity.")

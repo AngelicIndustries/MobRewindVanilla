@@ -69,7 +69,8 @@ public final class TraderVisits extends WorldSavedData {
         EntityWanderingTrader trader = new EntityWanderingTrader(w);
         for (int i = 0; i < 10; i++) {
             int x = px + w.rand.nextInt(96) - 48, z = pz + w.rand.nextInt(96) - 48;
-            if (!w.blockExists(x, 64, z)) continue;
+            if (!w.getChunkProvider()
+                .chunkExists(x >> 4, z >> 4)) continue;
             int y = w.getTopSolidOrLiquidBlock(x, z);
             if (!place(trader, x, y, z)) continue;
             trader.visit(px, MathHelper.floor_double(p.posY), pz);

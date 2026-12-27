@@ -270,8 +270,7 @@ public class EntityFrog extends EntityAnimal {
     }
 
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
-        BiomeGenBase b = worldObj.getBiomeGenForCoords(MathHelper.floor_double(posX), MathHelper.floor_double(posZ));
-        dataWatcher.updateObject(20, variantFor(b));
+        dataWatcher.updateObject(20, variantFor(Habitat.biome(this)));
         return super.onSpawnWithEgg(data);
     }
 

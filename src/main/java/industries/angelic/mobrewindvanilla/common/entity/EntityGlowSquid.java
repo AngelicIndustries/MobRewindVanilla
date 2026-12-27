@@ -85,7 +85,8 @@ public final class EntityGlowSquid extends EntitySquid {
     public boolean getCanSpawnHere() {
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
-        return y <= Content.squidCeiling && worldObj.getBlock(x, y, z)
+        int depth = Habitat.VANILLA_SEA - Content.squidCeiling;
+        return Habitat.seaLevel(worldObj) - y >= depth && worldObj.getBlock(x, y, z)
             .getMaterial() == Material.water
             && worldObj.getFullBlockLightValue(x, y, z) == 0
             && worldObj.checkNoEntityCollision(boundingBox)

@@ -205,32 +205,28 @@ public abstract class Undead extends EntityMob {
             setFlags(EnumSet.of(Flag.MOVE));
         }
 
-        private int sea() {
-            int horizon = (int) mob.worldObj.provider.getHorizon();
-            return horizon > 0 ? horizon : 63;
-        }
-
         private boolean active() {
             return !mob.worldObj.isDaytime() && mob.isInWater() && mob.getAttackTarget() == null;
         }
 
         public boolean canUse() {
             if (mob.ticksExisted < retry || !active()) return false;
-            int shore = sea(), base = MathHelper.floor_double(mob.posY);
+            int above = Habitat.waterAbove(mob, rise ? 8 : 3);
             if (rise) {
-                if (mob.posY >= shore - 2) return false;
+                if (above < 2) return false;
                 retry = mob.ticksExisted + 20;
-                int cx = MathHelper.floor_double(mob.posX), cz = MathHelper.floor_double(mob.posZ);
+                int cx = MathHelper.floor_double(mob.posX), base = MathHelper.floor_double(mob.posY),
+                    cz = MathHelper.floor_double(mob.posZ);
                 for (int i = 0; i < 10; i++) {
                     x = cx + random().nextInt(9) - 4;
                     z = cz + random().nextInt(9) - 4;
-                    y = Math.min(shore - 1, base + 1 + random().nextInt(8));
+                    y = base + Math.min(above, 1 + random().nextInt(8));
                     if (mob.worldObj.blockExists(x, y, z) && mob.worldObj.getBlock(x, y, z)
                         .getMaterial() == net.minecraft.block.material.Material.water) return true;
                 }
                 return false;
             }
-            if (mob.posY < shore - 3) return false;
+            if (above >= 3) return false;
             retry = mob.ticksExisted + 200 + random().nextInt(200);
             int[] ground = industries.angelic.behavioral.entity.act.BlockEdits.nearest(
                 mob,
@@ -240,7 +236,7 @@ public abstract class Undead extends EntityMob {
                     && mob.worldObj.isAirBlock(p[0], p[1] + 1, p[2])
                     && mob.worldObj.isAirBlock(p[0], p[1] + 2, p[2]));
             if (ground == null) {
-                if (mob.posY < shore - 2) retry = mob.ticksExisted + 20;
+                if (above >= 2) retry = mob.ticksExisted + 20;
                 return false;
             }
             x = ground[0];
@@ -258,7 +254,7 @@ public abstract class Undead extends EntityMob {
             return mob.ticksExisted < until && (!navigation().isDone() || atBank())
                 && !mob.worldObj.isDaytime()
                 && mob.getAttackTarget() == null
-                && (!rise || mob.isInWater() && mob.posY < sea() - 2);
+                && (!rise || mob.isInWater() && Habitat.waterAbove(mob, 2) == 2);
         }
 
         // The amphibious navigator may finish at the last water cell below a

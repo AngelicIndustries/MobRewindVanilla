@@ -3,6 +3,7 @@ package industries.angelic.mobrewindvanilla.gametest;
 import static industries.angelic.mobrewindvanilla.gametest.MrvRosterGameTests.block;
 import static industries.angelic.mobrewindvanilla.gametest.MrvRosterGameTests.hold;
 
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -20,9 +21,11 @@ import industries.angelic.behavioral.gametest.TestContext;
 import industries.angelic.mobrewindvanilla.Content;
 import industries.angelic.mobrewindvanilla.common.entity.EntityAxolotl;
 import industries.angelic.mobrewindvanilla.common.entity.EntityCopperGolem;
+import industries.angelic.mobrewindvanilla.common.entity.EntityDrowned;
 import industries.angelic.mobrewindvanilla.common.entity.EntityFrog;
 import industries.angelic.mobrewindvanilla.common.entity.EntityGlowFrame;
 import industries.angelic.mobrewindvanilla.common.entity.EntityGlowSquid;
+import industries.angelic.mobrewindvanilla.common.entity.EntityVex;
 
 public final class MrvSafetyGameTests {
 
@@ -76,25 +79,75 @@ public final class MrvSafetyGameTests {
             .succeed();
     }
 
-    @GameTest(timeout = 60, description = "glow squid needs complete darkness below the ceiling")
+    @GameTest(timeout = 60, description = "water and cave spawn limits follow sea level")
     public static void depth(TestContext t) {
         World w = t.world();
-        int x = block(t.x(0)), y = Content.squidCeiling, z = block(t.z(0));
-        int base = block(t.y(0));
-        t.fill(-2, y - base - 1, -2, 2, y - base + 2, 2, Blocks.stone);
-        t.fill(-1, y - base, -1, 1, y - base + 1, 1, Blocks.water);
-        EntityGlowSquid squid = new EntityGlowSquid(w);
+        int saved = Content.seaLevel, ceiling = Content.squidCeiling;
+        t.onEnd(() -> {
+            Content.seaLevel = saved;
+            Content.squidCeiling = ceiling;
+        });
+        for (int sea : new int[] { 63, 191 }) {
+            Content.seaLevel = sea == 63 ? 0 : sea;
+            Content.squidCeiling = 30;
+            spawnLimit(t, new EntityAxolotl(w), sea - 1, true);
+            spawnLimit(t, new EntityVex(w), sea - 26, false);
+            spawnLimit(t, new EntityGlowSquid(w), sea - 33, true);
+        }
+        Content.squidCeiling = 40;
+        spawnLimit(t, new EntityGlowSquid(w), 168, true);
+        t.sequence()
+            .waitTicks(2)
+            .succeed();
+    }
+
+    private static void spawnLimit(TestContext t, EntityLiving mob, int y, boolean water) {
+        World w = t.world();
+        int x = block(t.x(0)), z = block(t.z(0)), dy = y - block(t.y(0));
+        t.fill(-1, dy - 1, -1, 1, dy + 2, 1, Blocks.stone);
+        t.fill(0, dy, 0, 0, dy + 1, 0, water ? Blocks.water : Blocks.air);
+        t.onEnd(() -> t.fill(-1, dy - 1, -1, 1, dy + 2, 1, Blocks.air));
         for (int h = y; h <= y + 1; h++) {
             w.setLightValue(EnumSkyBlock.Sky, x, h, z, 0);
             w.setLightValue(EnumSkyBlock.Block, x, h, z, 0);
-            squid.setPosition(x + .5, h, z + .5);
-            t.check(squid.getCanSpawnHere() == (h == y), "spawn at Y " + h);
+            mob.setPosition(x + .5, h, z + .5);
+            t.check(
+                mob.getCanSpawnHere() == (h == y),
+                mob.getClass()
+                    .getSimpleName() + " at Y "
+                    + h);
         }
-        squid.setPosition(x + .5, y, z + .5);
-        w.setLightValue(EnumSkyBlock.Block, x, y, z, 1);
-        t.check(!squid.getCanSpawnHere(), "light one");
+        if (mob instanceof EntityGlowSquid) {
+            mob.setPosition(x + .5, y, z + .5);
+            w.setLightValue(EnumSkyBlock.Block, x, y, z, 1);
+            t.check(!mob.getCanSpawnHere(), "light one");
+        }
+    }
+
+    @GameTest(timeout = 340, description = "Drowned spawn deep and surface at night in a raised pool")
+    public static void raisedPool(TestContext t) {
+        World w = t.world();
+        long time = w.getWorldTime();
+        int dy = 183 - block(t.y(0));
+        t.onEnd(() -> {
+            w.setWorldTime(time);
+            t.fill(-5, dy - 1, -5, 5, dy + 7, 5, Blocks.air);
+        });
+        t.fill(-5, dy - 1, -5, 5, dy + 7, 5, Blocks.stone);
+        t.fill(-4, dy, -4, 4, dy + 7, 4, Blocks.water);
+        EntityDrowned candidate = new EntityDrowned(w);
+        for (int h = 185; h <= 186; h++) {
+            w.setLightValue(EnumSkyBlock.Sky, block(t.x(0)), h, block(t.z(0)), 0);
+            candidate.setPosition(t.x(0), h, t.z(0));
+            candidate.getRNG()
+                .setSeed(0); // Pass the one-in-forty roll.
+            t.check(candidate.getCanSpawnHere() == (h == 185), "Drowned at Y " + h);
+        }
+        w.setWorldTime(18000);
+        EntityDrowned swimmer = t.spawnAt(EntityDrowned::new, 0, dy, 0, false);
         t.sequence()
-            .waitTicks(2)
+            .waitUntil("swim up to the surface", () -> swimmer.posY >= 189, 300)
+            .then(() -> MrvGameTests.healthy(t, swimmer))
             .succeed();
     }
 

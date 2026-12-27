@@ -54,10 +54,7 @@ public final class EntityMoobloom extends EntityCow implements IShearable {
 
     @Override
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData group) {
-        if (!worldObj.isRemote) setVariant(
-            Mooblooms.choose(
-                worldObj.getBiomeGenForCoords(MathHelper.floor_double(posX), MathHelper.floor_double(posZ)),
-                rand));
+        if (!worldObj.isRemote) setVariant(Mooblooms.choose(Habitat.biome(this), rand));
         return super.onSpawnWithEgg(group);
     }
 

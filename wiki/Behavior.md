@@ -58,7 +58,7 @@ An unwaxed golem advances one stage every 504,000–552,000 world ticks. At full
 
 ### Drowned
 
-Daylight restricts pursuit to targets in water. At night, a Drowned with no target swims toward sea level and searches within eight blocks horizontally and two vertically for a landing with two air blocks overhead. It uses Behavioral's amphibious navigation and a sinking DolphinMotor. A short launch helps it clear the last water block at a bank. Steep banks can defeat the route.
+Daylight restricts pursuit to targets in water. At night, a Drowned with no target swims toward the local water surface and searches within eight blocks horizontally and two vertically for a landing with two air blocks overhead. It uses Behavioral's amphibious navigation and a sinking DolphinMotor. A short launch helps it clear the last water block at a bank. Steep banks can defeat the route.
 
 Targets include players, iron golems, axolotls, villagers, wandering traders and compatible baby turtles on land. Drowned ignore retaliation against their own kind and can alert nearby allies. They fight in melee and some carry a fishing rod. There are no tridents, modern offhand shells, powder snow conversions or zombie nautilus mounts.
 

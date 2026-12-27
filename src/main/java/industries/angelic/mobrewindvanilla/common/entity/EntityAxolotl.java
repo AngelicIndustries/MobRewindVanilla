@@ -98,7 +98,7 @@ public final class EntityAxolotl extends Grazer {
     }
 
     public boolean getCanSpawnHere() {
-        return posY < 63
+        return posY < Habitat.seaLevel(worldObj)
             && worldObj
                 .getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))
                 .getMaterial() == Material.water
