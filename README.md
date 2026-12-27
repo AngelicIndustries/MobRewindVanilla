@@ -17,6 +17,8 @@ Bring 17 mobs from newer Minecraft versions and the mob votes to Forge 1.7.10.
 
 ![A Moobloom and a goat in a field of flowers](images/screenshots/pasture.png)
 
+Screenshots use Complementary Reimagined r5.10.1 with Euphoria Patches 1.11.7. Shaders are optional.
+
 ## Features
 
 * Raise tadpoles in three climates and lead the grown frogs to small magma cubes for froglights.
@@ -27,7 +29,7 @@ Bring 17 mobs from newer Minecraft versions and the mob votes to Forge 1.7.10.
 * Trade with a Wandering Trader and meet its pair of Trader Llamas.
 * Face Drowned, Frostbites and Parched. Wild Vexes are disabled by default.
 
-See the [screenshots](wiki/Gallery.md) and [field guide](wiki/Home.md) for all 17 mobs, recipes and configuration.
+See the [screenshots](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/wiki/Gallery.md) and [field guide](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/wiki/Home.md) for all 17 mobs, recipes and configuration.
 
 ## Dependencies
 
@@ -38,11 +40,11 @@ See the [screenshots](wiki/Gallery.md) and [field guide](wiki/Home.md) for all 1
 
 Install all four on the server and each client. The other Mob Rewind mods, Et Futurum Requiem, Iron Chests, Nimble Spiders and Uralte Zauber are optional.
 
-Clients require [Friends&Foes 5.0.9 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/friends-and-foes-forge/files/10449815) as a resource source. Dep Ensurer handles the jar at startup. Its CurseForge build expects the launcher or player to supply it. MCLib's Asset Director loads Minecraft 26.1.2 textures and 26.4.1 sound effects on the client. See [resource setup and limitations](wiki/Testing.md).
+Clients require [Friends&Foes 5.0.9 for Forge 1.20.1](https://www.curseforge.com/minecraft/mc-mods/friends-and-foes-forge/files/10449815) as a resource source. Dep Ensurer handles the jar at startup. Its CurseForge build expects the launcher or player to supply it. MCLib's Asset Director loads Minecraft 26.1.2 textures and 26.4.1 sound effects on the client. See [resource setup and limitations](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/wiki/Testing.md).
 
 ## Building
 
-Run `./gradlew build` with JDK 25. See [development](wiki/Testing.md) for game tests.
+Run `./gradlew build` with JDK 25. See [development](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/wiki/Testing.md) for game tests.
 
 ## Credits
 
@@ -54,6 +56,6 @@ Run `./gradlew build` with JDK 25. See [development](wiki/Testing.md) for game t
 
 ## License
 
-[GNU LGPL v3](LICENSE)
+[GNU LGPL v3](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/LICENSE)
 
-[![GNU LGPL v3](images/license_small.png)](LICENSE)
+[![GNU LGPL v3](images/license_small.png)](https://github.com/AngelicIndustries/MobRewindVanilla/blob/master/LICENSE)
