@@ -35,6 +35,7 @@ import industries.angelic.behavioral.compat.modern.goal.RandomStrollGoal;
 import industries.angelic.behavioral.compat.modern.goal.TemptGoal;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public class EntityLlama extends Grazer implements IGuiHolder<LlamaPack.Data> {
@@ -500,5 +501,10 @@ public class EntityLlama extends Grazer implements IGuiHolder<LlamaPack.Data> {
     @Override
     protected void func_145780_a(int x, int y, int z, net.minecraft.block.Block ground) {
         playSound(industries.angelic.mobrewindvanilla.common.Calls.mob("llama.step"), .15f, 1);
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

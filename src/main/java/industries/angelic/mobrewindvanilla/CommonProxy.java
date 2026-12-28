@@ -295,6 +295,7 @@ public class CommonProxy {
             }
         }
         if (group == null) return;
+        SpawnRules.load(type, group);
         int rate = config.getInt(
             key,
             Config.Categories.SPAWNING,
@@ -323,7 +324,7 @@ public class CommonProxy {
         eligible.remove(BiomeGenBase.hell);
         eligible.remove(BiomeGenBase.sky);
         if (type == EntityMoobloom.class) eligible.removeIf(biome -> !Mooblooms.habitat(biome));
-        EntityRegistry.addSpawn(
+        SpawnRules.addSpawn(
             type,
             rate,
             type == EntityMoobloom.class ? 2 : 1,

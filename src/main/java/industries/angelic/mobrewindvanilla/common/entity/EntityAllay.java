@@ -17,6 +17,7 @@ import industries.angelic.behavioral.core.Agent;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.FlightMotor;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public final class EntityAllay extends EntityCreature {
@@ -409,5 +410,10 @@ public final class EntityAllay extends EntityCreature {
     @Override
     protected String getDeathSound() {
         return Calls.mob("allay.death");
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

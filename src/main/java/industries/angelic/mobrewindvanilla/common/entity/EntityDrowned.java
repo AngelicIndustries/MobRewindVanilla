@@ -10,6 +10,7 @@ import net.minecraftforge.common.BiomeDictionary;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.DolphinMotor;
 import industries.angelic.behavioral.entity.SwitchMotor;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public final class EntityDrowned extends Undead {
@@ -109,6 +110,7 @@ public final class EntityDrowned extends Undead {
     }
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
         if (worldObj.difficultySetting == net.minecraft.world.EnumDifficulty.PEACEFUL || worldObj.getBlock(x, y, z)
             .getMaterial() != Material.water

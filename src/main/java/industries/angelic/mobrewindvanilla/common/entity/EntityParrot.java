@@ -27,6 +27,7 @@ import industries.angelic.behavioral.entity.Motor;
 import industries.angelic.behavioral.entity.SwitchMotor;
 import industries.angelic.behavioral.entity.body.WingFlight;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public final class EntityParrot extends EntityTameable {
@@ -335,5 +336,10 @@ public final class EntityParrot extends EntityTameable {
     @Override
     protected void func_145780_a(int x, int y, int z, net.minecraft.block.Block ground) {
         playSound(industries.angelic.mobrewindvanilla.common.Calls.mob("parrot.step"), .15f, 1);
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

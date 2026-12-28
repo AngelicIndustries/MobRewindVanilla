@@ -11,6 +11,7 @@ import industries.angelic.behavioral.core.steer.Ballistics;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.act.Projectiles;
 import industries.angelic.mobrewindvanilla.Efr;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public final class EntityParched extends Undead {
@@ -76,5 +77,10 @@ public final class EntityParched extends Undead {
     @Override
     protected void func_145780_a(int x, int y, int z, net.minecraft.block.Block ground) {
         playSound(industries.angelic.mobrewindvanilla.common.Calls.mob("parched.step"), .15f, 1);
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

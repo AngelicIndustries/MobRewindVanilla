@@ -34,6 +34,7 @@ import industries.angelic.behavioral.entity.act.Fling;
 import industries.angelic.behavioral.entity.nav.WorldTerrain;
 import industries.angelic.behavioral.vanilla.ai.Mate;
 import industries.angelic.mobrewindvanilla.Efr;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 public final class EntityGoat extends Grazer {
@@ -228,6 +229,7 @@ public final class EntityGoat extends Grazer {
     }
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
         return super.getCanSpawnHere()
             || ((worldObj.getBlock(x, y - 1, z) == Blocks.stone || worldObj.getBlock(x, y - 1, z) == Blocks.snow)

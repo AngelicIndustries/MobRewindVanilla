@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.mobrewindvanilla.Config;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 
 public final class EntityFrostbite extends Undead {
 
@@ -23,6 +24,7 @@ public final class EntityFrostbite extends Undead {
 
     @Override
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         // Just Another Spawner can retain entries imported before the weight was set to zero.
         return Config.instance.wildFrostbite && super.getCanSpawnHere();
     }

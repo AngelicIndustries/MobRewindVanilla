@@ -20,6 +20,7 @@ import industries.angelic.behavioral.vanilla.CowBehavior;
 import industries.angelic.mobrewindvanilla.Content;
 import industries.angelic.mobrewindvanilla.Efr;
 import industries.angelic.mobrewindvanilla.Mooblooms;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 
 public final class EntityMoobloom extends EntityCow implements IShearable {
 
@@ -195,5 +196,10 @@ public final class EntityMoobloom extends EntityCow implements IShearable {
     @Override
     protected String getDeathSound() {
         return industries.angelic.mobrewindvanilla.common.Calls.mob("cow.death");
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

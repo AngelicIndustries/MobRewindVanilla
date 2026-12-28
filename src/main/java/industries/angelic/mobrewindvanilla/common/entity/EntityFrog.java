@@ -45,6 +45,7 @@ import industries.angelic.behavioral.entity.act.Teleport;
 import industries.angelic.behavioral.vanilla.ai.PathMover;
 import industries.angelic.mobrewindvanilla.Content;
 import industries.angelic.mobrewindvanilla.Efr;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.client.MobLight;
 import industries.angelic.mobrewindvanilla.common.Calls;
 import industries.angelic.mobrewindvanilla.common.block.Frogspawn;
@@ -586,5 +587,10 @@ public class EntityFrog extends EntityAnimal {
     @Override
     protected void func_145780_a(int x, int y, int z, net.minecraft.block.Block ground) {
         playSound(industries.angelic.mobrewindvanilla.common.Calls.mob("frog.step"), .15f, 1);
+    }
+
+    @Override
+    public boolean getCanSpawnHere() {
+        return SpawnRules.builtin(getClass()) ? super.getCanSpawnHere() : SpawnRules.accepts(this);
     }
 }

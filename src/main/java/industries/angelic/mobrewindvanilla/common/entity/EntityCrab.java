@@ -26,6 +26,7 @@ import industries.angelic.behavioral.entity.DolphinMotor;
 import industries.angelic.behavioral.entity.SwitchMotor;
 import industries.angelic.behavioral.entity.act.BlockEdits;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.block.CrabEggs;
 
 public final class EntityCrab extends Grazer implements CrabClimbing.Host {
@@ -199,6 +200,7 @@ public final class EntityCrab extends Grazer implements CrabClimbing.Host {
     }
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(posY), z = MathHelper.floor_double(posZ);
         return CrabEggs.ground(worldObj.getBlock(x, y - 1, z)) && worldObj.getFullBlockLightValue(x, y, z) > 8
             && worldObj.checkNoEntityCollision(boundingBox)

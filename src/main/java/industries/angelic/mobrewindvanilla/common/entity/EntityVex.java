@@ -16,6 +16,7 @@ import industries.angelic.behavioral.compat.modern.goal.TargetGoals;
 import industries.angelic.behavioral.core.node.Nodes;
 import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.FlightMotor;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
 /** A free-roaming cave hunter. A charge can cross stone for a few ticks. */
@@ -67,6 +68,7 @@ public final class EntityVex extends EntityMob {
     protected void fall(float n) {}
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         return posY < Habitat.seaLevel(worldObj) - 25 && super.getCanSpawnHere();
     }
 

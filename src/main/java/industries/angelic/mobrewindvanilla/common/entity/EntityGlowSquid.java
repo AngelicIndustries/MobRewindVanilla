@@ -20,6 +20,7 @@ import industries.angelic.behavioral.entity.Behavior;
 import industries.angelic.behavioral.entity.Senses;
 import industries.angelic.behavioral.vanilla.SquidBehavior;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.client.MobLight;
 import industries.angelic.mobrewindvanilla.common.Calls;
 
@@ -83,6 +84,7 @@ public final class EntityGlowSquid extends EntitySquid {
     }
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         int x = MathHelper.floor_double(posX), y = MathHelper.floor_double(boundingBox.minY),
             z = MathHelper.floor_double(posZ);
         int depth = Habitat.VANILLA_SEA - Content.squidCeiling;

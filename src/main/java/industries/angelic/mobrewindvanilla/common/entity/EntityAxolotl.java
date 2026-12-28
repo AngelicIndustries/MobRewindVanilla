@@ -27,6 +27,7 @@ import industries.angelic.behavioral.entity.DolphinMotor;
 import industries.angelic.behavioral.entity.SwitchMotor;
 import industries.angelic.behavioral.vanilla.ai.Mate;
 import industries.angelic.mobrewindvanilla.Content;
+import industries.angelic.mobrewindvanilla.SpawnRules;
 import industries.angelic.mobrewindvanilla.common.Calls;
 import industries.angelic.mobrewindvanilla.common.item.CreatureBucket;
 
@@ -98,6 +99,7 @@ public final class EntityAxolotl extends Grazer {
     }
 
     public boolean getCanSpawnHere() {
+        if (!SpawnRules.builtin(getClass())) return SpawnRules.accepts(this);
         return posY < Habitat.seaLevel(worldObj)
             && worldObj
                 .getBlock(MathHelper.floor_double(posX), MathHelper.floor_double(posY), MathHelper.floor_double(posZ))
