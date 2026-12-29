@@ -1,13 +1,18 @@
 package industries.angelic.mobrewindvanilla;
 
+import java.util.function.BiConsumer;
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.world.ChunkPosition;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
+import industries.angelic.mobrewindvanilla.common.entity.Habitat;
 
 /** Bind Behavioral's optional spawn API once. Older snapshots keep the original spawn rules. */
 public final class SpawnRules {
@@ -28,6 +33,14 @@ public final class SpawnRules {
                     kind == EnumCreatureType.waterCreature ? new Class<?>[0] : new Class<?>[] { type },
                     kind == EnumCreatureType.waterCreature ? new Class<?>[] { type } : new Class<?>[0],
                     new Class<?>[0]);
+            try {
+                BiConsumer<Class<?>, BiPredicate<World, ChunkPosition>> register = (BiConsumer<Class<?>, BiPredicate<World, ChunkPosition>>) api
+                    .getMethod("candidateRules")
+                    .invoke(null);
+                Habitat.candidate(type, register);
+            } catch (NoSuchMethodException older) {
+                // Earlier Behavioral builds still enforce these checks on the entity.
+            }
         } catch (ClassNotFoundException older) {
             // Behavioral releases predating spawn profiles.
         } catch (ReflectiveOperationException e) {
