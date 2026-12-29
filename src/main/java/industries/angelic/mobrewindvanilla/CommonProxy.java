@@ -62,6 +62,9 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent e) {
         config = new Config(e.getSuggestedConfigurationFile());
         config.load();
+        config.setCategoryRequiresMcRestart(Config.Categories.SPAWNING, true);
+        config.setCategoryRequiresMcRestart(Config.Categories.HABITAT, true);
+        config.setCategoryRequiresMcRestart(Config.Categories.FROGS, true);
         industries.angelic.mobrewindvanilla.common.entity.FrogDiet.configure(config);
         mooblooms = new File(e.getModConfigurationDirectory(), MODID + "/mooblooms.json");
         MobLocomotion.protectPackage("industries.angelic.mobrewindvanilla.common.entity");
