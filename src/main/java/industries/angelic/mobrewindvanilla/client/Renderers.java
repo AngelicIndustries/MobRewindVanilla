@@ -1,5 +1,8 @@
 package industries.angelic.mobrewindvanilla.client;
 
+import net.coderbot.iris.gbuffer_overrides.matching.SpecialCondition;
+import net.coderbot.iris.layer.GbufferPrograms;
+import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.block.Block;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelSquid;
@@ -20,6 +23,8 @@ import org.lwjgl.opengl.GL11;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.Optional;
 import industries.angelic.mobrewindvanilla.Content;
 import industries.angelic.mobrewindvanilla.common.block.GlowSign;
 import industries.angelic.mobrewindvanilla.common.entity.EntityAllay;
@@ -55,23 +60,7 @@ public final class Renderers {
 
     public static void register() {
         ModernAssets.listen();
-        RenderingRegistry
-            .registerEntityRenderingHandler(EntityGlowSquid.class, new RenderSquid(new WaterModels.Squid(), .5f) {
-
-                private final ResourceLocation skin = texture("glow_squid");
-                private final ResourceLocation glow = ModernAssets.entity("squid/glow_squid");
-                private final ModelBase fallback = mainModel, modern = new ModelSquid();
-
-                @Override
-                public void doRender(EntitySquid e, double x, double y, double z, float yaw, float t) {
-                    mainModel = ModernAssets.has(glow) ? modern : fallback;
-                    super.doRender(e, x, y, z, yaw, t);
-                }
-
-                protected ResourceLocation getEntityTexture(EntitySquid s) {
-                    return mainModel == modern ? glow : skin;
-                }
-            });
+        RenderingRegistry.registerEntityRenderingHandler(EntityGlowSquid.class, new GlowSquidRenderer());
         register(EntityFrog.class, new WaterModels.Frog(), "frog", 3, .31f);
         register(EntityTadpole.class, new WaterModels.Larva(false), "tadpole", 1, .15f);
         register(EntityAxolotl.class, new WaterModels.Larva(true), "axolotl", 5, .32f);
@@ -304,6 +293,60 @@ public final class Renderers {
                 return new String[] { "skeleton/parched" };
             default:
                 return new String[0];
+        }
+    }
+
+    private static final class GlowSquidRenderer extends RenderSquid {
+
+        private static final boolean ANGELICA = Loader.isModLoaded("angelica");
+        private final ResourceLocation skin = texture("glow_squid");
+        private final ResourceLocation glow = ModernAssets.entity("squid/glow_squid");
+        private final ModelBase fallback = mainModel, modern = new ModelSquid();
+
+        GlowSquidRenderer() {
+            super(new WaterModels.Squid(), .5f);
+        }
+
+        @Override
+        public void doRender(EntitySquid e, double x, double y, double z, float yaw, float t) {
+            mainModel = ModernAssets.has(glow) ? modern : fallback;
+            super.doRender(e, x, y, z, yaw, t);
+        }
+
+        @Override
+        protected ResourceLocation getEntityTexture(EntitySquid s) {
+            return mainModel == modern ? glow : skin;
+        }
+
+        @Override
+        protected void renderModel(EntityLivingBase mob, float stride, float amount, float age, float yaw, float pitch,
+            float scale) {
+            super.renderModel(mob, stride, amount, age, yaw, pitch, scale);
+            if (!ANGELICA || mob.isInvisible() || !GL11.glIsEnabled(GL11.GL_TEXTURE_2D)) return;
+            float intensity = ((EntityGlowSquid) mob).glowLevel() * .1F;
+            if (intensity > 0) glow(mob, stride, amount, age, yaw, pitch, scale, intensity);
+        }
+
+        @Optional.Method(modid = "angelica")
+        private void glow(EntityLivingBase mob, float stride, float amount, float age, float yaw, float pitch,
+            float scale, float intensity) {
+            IrisApi iris = IrisApi.getInstance();
+            if (!iris.isShaderPackInUse() || iris.isRenderingShadowPass()) return;
+            GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+            try {
+                GL11.glEnable(GL11.GL_BLEND);
+                GL11.glBlendFunc(GL11.GL_ONE, GL11.GL_ONE);
+                GL11.glDepthMask(false);
+                GL11.glColor4f(intensity, intensity, intensity, 1);
+                GbufferPrograms.setupSpecialRenderCondition(SpecialCondition.ENTITY_EYES);
+                try {
+                    mainModel.render(mob, stride, amount, age, yaw, pitch, scale);
+                } finally {
+                    GbufferPrograms.teardownSpecialRenderCondition();
+                }
+            } finally {
+                GL11.glPopAttrib();
+            }
         }
     }
 }
