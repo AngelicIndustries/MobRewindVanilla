@@ -89,10 +89,10 @@ public final class MrvSafetyGameTests {
         });
         for (int sea : new int[] { 63, 191 }) {
             Content.seaLevel = sea == 63 ? 0 : sea;
-            Content.squidCeiling = 30;
+            Content.squidCeiling = 36;
             spawnLimit(t, new EntityAxolotl(w), sea - 1, true);
             spawnLimit(t, new EntityVex(w), sea - 26, false);
-            spawnLimit(t, new EntityGlowSquid(w), sea - 33, true);
+            spawnLimit(t, new EntityGlowSquid(w), sea - 27, true);
         }
         Content.squidCeiling = 40;
         spawnLimit(t, new EntityGlowSquid(w), 168, true);

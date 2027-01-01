@@ -6,7 +6,7 @@ Every mob has a spawn egg. For a quick look, use `/summon mobrewindvanilla.frog`
 
 | Mob and ID | Where to look | What to try |
 | --- | --- | --- |
-| Glow Squid `glow_squid` | Water in total darkness at least 33 blocks below sea level by default | A hit from a player or mob dims the squid for five seconds. It drops 1-3 glow ink sacs before Looting. |
+| Glow Squid `glow_squid` | Water in total darkness at least 27 blocks below sea level by default | A hit from a player or mob dims the squid for five seconds. It drops 1-3 glow ink sacs before Looting. |
 | Frog `frog` | Swamps | Lure and breed adults with slimeballs. Frogs walk on flat ground and line up for two seconds before jumping a gap or ledge. Give the pair a nearby water source with air above it. One parent lays frogspawn. |
 | Tadpole `tadpole` | Frogspawn hatches into 2-5 tadpoles after 3-10 minutes | Feed slimeballs to shorten the 20-minute growth period. A water bucket carries one and pauses growth. |
 | Axolotl `axolotl` | Water below sea level in lush caves, lush biomes, rivers and swamps | Scoop it up with a water bucket. Breed with clownfish. It hunts squid and Drowned and plays dead to recover from an injury in water. Help finish its prey for Regeneration and relief from Mining Fatigue. |
@@ -14,6 +14,9 @@ Every mob has a spawn egg. For a quick look, use `/summon mobrewindvanilla.frog`
 
 Use glow ink on a vanilla or Et Futurum Requiem wood sign to brighten the text, and a normal ink sac to remove the effect.
 Craft a glow item frame with one frame and one glow ink sac. The frame glows without lighting the room.
+
+For existing worlds, set `glowSquidMaxY=36` in the habitat settings to use the new default.
+This ceiling moves with sea level. A saved value of 30 keeps the older, deeper spawn range.
 
 With Angelica dynamic lights and Supernova in RGB mode, Glow Squids cast level 10 cyan light.
 It goes out when a player or mob hits the squid and fades back in over the last half-second of the five-second recovery.

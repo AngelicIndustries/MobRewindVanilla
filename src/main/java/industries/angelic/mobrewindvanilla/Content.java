@@ -58,10 +58,10 @@ public final class Content {
         squidCeiling = c.getInt(
             "glowSquidMaxY",
             Config.Categories.HABITAT,
-            30,
+            36,
             0,
             Integer.MAX_VALUE,
-            "Highest dark water spawn block at sea level 63. Moves with sea level (30 means 33 blocks below).");
+            "Highest dark water spawn block at sea level 63. Moves with sea level (36 means 27 blocks below).");
         String[] types = { "temperate", "warm", "cold" };
         for (int i = 0; i < types.length; i++) for (int id : c
             .get(Config.Categories.HABITAT, types[i] + "FrogBiomes", new int[0], "Biome ID overrides at maturity.")
